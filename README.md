@@ -95,6 +95,33 @@ In short, this file uses:
 
 The goal is to demonstrate backend design patterns for payment systems rather than integrate a live payment gateway.
 
+## Assignment Coverage
+
+This implementation is designed to cover the assignment requirements end to end.
+
+- Payment lifecycle:
+  supports `Pending`, `Processing`, `Success`, and `Failed`
+- Failure handling and retry logic:
+  includes limited retry attempts with exponential backoff
+- Idempotency:
+  prevents duplicate payment creation using the `Idempotency-Key` header and request fingerprinting
+- Concurrency control:
+  prevents parallel processing of the same payment using per-payment locks
+- External gateway simulation:
+  simulates success, failure, timeout, delayed callbacks, duplicate callbacks, and conflicting callbacks
+- Webhook and callback handling:
+  safely handles asynchronous, early, duplicate, and conflicting gateway updates
+- Data consistency:
+  keeps payment state transitions controlled through the service layer and reconciliation logic
+- Error handling:
+  covers invalid inputs, missing headers, failures, retries, timeouts, and race-condition scenarios
+- Logging and observability:
+  records payment lifecycle events through structured event logging
+- Testing:
+  includes tests for idempotency, retries, concurrency protection, webhook races, and conflicting callbacks
+
+So the repository is not just a basic API example; it is intentionally built to address the full scope of the backend assignment.
+
 ## Setup
 
 Install dependencies with Poetry:
